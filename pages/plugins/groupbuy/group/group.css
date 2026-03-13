@@ -1,0 +1,117 @@
+/* 团购人员列表页样式 */
+.group-list {
+    padding-bottom: 120rpx;
+    min-height: 100vh;
+    background-color: #f5f5f5;
+}
+
+/* 头部信息 */
+.header {
+    border-radius: 0 0 20rpx 20rpx;
+}
+
+.group-info {
+    padding: 20rpx 0;
+}
+
+.group-status {
+    background: linear-gradient(90deg, #ff6b6b 0%, #ff8e8e 100%);
+}
+
+/* 进度条 */
+.progress-bar {
+    height: 16rpx;
+    border-radius: 8rpx;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+/* 参团人员列表 */
+.member-list {
+    min-height: 600rpx;
+}
+
+.list-title {
+    border-bottom: 1rpx solid #eee;
+    padding-bottom: 20rpx;
+}
+
+/* 团长 */
+.leader-item {
+    border: 2rpx solid #ff6b6b;
+}
+
+.leader-tag {
+    background: linear-gradient(90deg, #ff6b6b 0%, #ff8e8e 100%);
+}
+
+.avatar {
+    width: 80rpx;
+    height: 80rpx;
+    border-radius: 50%;
+}
+
+/* 团员列表 */
+.member-items {
+    min-height: 300rpx;
+}
+
+.member-item {
+    border-bottom: 1rpx solid #eee;
+}
+
+.member-item:last-child {
+    border-bottom: none;
+}
+
+.member-item .avatar {
+    width: 70rpx;
+    height: 70rpx;
+}
+
+/* 加载更多 */
+.load-more {
+    padding: 40rpx 0;
+}
+
+/* 空数据 */
+.no-data {
+    padding: 100rpx 0;
+}
+
+/* 底部操作栏 */
+.bottom-action {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    border-top: 1rpx solid #eee;
+    box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
+    z-index: 100;
+}
+
+.join-btn {
+    background: linear-gradient(90deg, #ff6b6b 0%, #ff8e8e 100%);
+}
+
+/* 背景色 */
+.bg-grey-f5 {
+    background-color: #f5f5f5;
+}
+
+.bg-grey-e {
+    background-color: #eee;
+}
+
+.bg-main-light {
+    background-color: #ffe6e6;
+}
+
+/* 边框 */
+.br-b-e {
+    border-bottom: 1rpx solid #eee;
+}

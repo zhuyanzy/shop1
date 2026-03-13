@@ -107,6 +107,36 @@
 
                     <!-- 内容 -->
                     <view class="content padding-horizontal-main pr">
+                        <!-- 团购板块 -->
+                        <view class="plugins-groupbuy-data border-radius-main spacing-mb bg-white">
+                            <view class="groupbuy-header flex-row jc-sb align-c padding-top-main padding-horizontal-main">
+                                <view class="flex-1 flex-row align-c">
+                                    <view class="groupbuy-title bg-main cr-white text-size-sm padding-horizontal-sm padding-vertical-xs round">团购</view>
+                                    <view class="dis-inline-block va-m margin-left-sm">
+                                        <component-countdown propHour="23" propMinute="59" propSecond="59"></component-countdown>
+                                    </view>
+                                </view>
+                                <text data-value="/pages/plugins/groupbuy/detail/detail" @tap="url_event" class="arrow-right padding-right cr-grey text-size-xs cp">更多</text>
+                            </view>
+                            <view class="groupbuy-list padding-main">
+                                <view class="groupbuy-item flex-row align-c margin-bottom-main" v-for="(item, index) in groupbuy_list" :key="index" :data-value="'/pages/plugins/groupbuy/detail/detail?id=' + item.id" @tap="url_event">
+                                    <image class="groupbuy-img border-radius-main" :src="item.images" mode="aspectFill"></image>
+                                    <view class="groupbuy-info flex-1 margin-left-main">
+                                        <view class="groupbuy-name text-size-md fw-b single-text">{{ item.title }}</view>
+                                        <view class="groupbuy-desc cr-grey text-size-xs single-text margin-top-xs">{{ item.simple_desc }}</view>
+                                        <view class="groupbuy-price margin-top-sm flex-row align-e jc-sb">
+                                            <view>
+                                                <text class="cr-main text-size-xs">{{ currency_symbol }}</text>
+                                                <text class="cr-main text-size-lg fw-b">{{ item.groupbuy_price }}</text>
+                                                <text class="cr-grey-9 text-size-xs text-line-through margin-left-sm">{{ currency_symbol }}{{ item.original_price }}</text>
+                                            </view>
+                                            <view class="groupbuy-btn bg-main cr-white text-size-xs padding-horizontal-sm padding-vertical-xs round">去团购</view>
+                                        </view>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+
                         <!-- 商城公告 -->
                         <view v-if="load_status == 1 && (common_shop_notice || null) != null" class="notice">
                             <uni-notice-bar show-icon scrollable :text="common_shop_notice" background-color="transparent" color="#666" />
@@ -412,6 +442,33 @@
                 plugins_binding_data: null,
                 // 魔方插件
                 plugins_magic_data: null,
+                // 团购列表数据
+                groupbuy_list: [
+                    {
+                        id: 1,
+                        title: '超值团购商品 - 精选好物',
+                        simple_desc: '品质保证，团购更优惠',
+                        images: 'https://via.placeholder.com/200x200/f5f5f5/666?text=GroupBuy1',
+                        groupbuy_price: '99.00',
+                        original_price: '199.00'
+                    },
+                    {
+                        id: 2,
+                        title: '热门团购商品 - 限时特惠',
+                        simple_desc: '限时抢购，错过再等一年',
+                        images: 'https://via.placeholder.com/200x200/f5f5f5/666?text=GroupBuy2',
+                        groupbuy_price: '59.00',
+                        original_price: '129.00'
+                    },
+                    {
+                        id: 3,
+                        title: '品质生活团购 - 精选好物',
+                        simple_desc: '品质生活，从这里开始',
+                        images: 'https://via.placeholder.com/200x200/f5f5f5/666?text=GroupBuy3',
+                        groupbuy_price: '79.00',
+                        original_price: '159.00'
+                    }
+                ]
             };
         },
 

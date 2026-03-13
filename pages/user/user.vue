@@ -122,6 +122,16 @@
                                     <text class="item-name va-m cr-base margin-left-sm text-size-sm">{{ $t('common.tel_service') }}</text>
                                 </view>
                             </view>
+                            <!-- 团购入口 -->
+                            <view class="nav-item br-t cp padding-main" data-value="/pages/plugins/groupbuy/detail/detail" @tap="url_event">
+                                <view class="arrow-right">
+                                    <view class="item-icon va-m dis-inline-block">
+                                        <iconfont name="icon-cart" size="36rpx" color="#666"></iconfont>
+                                    </view>
+                                    <text class="item-name va-m cr-base margin-left-sm text-size-sm">团购</text>
+                                    <text class="item-desc fr tr single-text cr-grey-9 text-size-sm">超值团购，优惠多多</text>
+                                </view>
+                            </view>
                         </view>
                         <!-- 默认九方格模式 -->
                         <view v-else class="nav-box oh margin-top-sm">
@@ -140,6 +150,13 @@
                             <view v-if="(common_app_customer_service_tel || null) != null" class="nav-item padding-vertical-main padding-horizontal-xs fl tc cp" @tap="call_event">
                                 <image :src="common_static_url + 'customer-service-icon.png'" class="item-icon" mode="widthFix"></image>
                                 <view class="item-name single-text cr-base text-size-sm">{{ $t('common.tel_service') }}</view>
+                            </view>
+                            <!-- 团购入口 -->
+                            <view class="nav-item padding-vertical-main padding-horizontal-xs fl tc cp" data-value="/pages/plugins/groupbuy/detail/detail" @tap="url_event">
+                                <view class="item-icon dis-block margin-bottom-xs">
+                                    <iconfont name="icon-cart" size="52rpx" color="#666"></iconfont>
+                                </view>
+                                <view class="item-name single-text cr-base text-size-sm">团购</view>
                             </view>
                         </view>
                     </view>
