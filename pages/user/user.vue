@@ -122,6 +122,13 @@
                                     <text class="item-name va-m cr-base margin-left-sm text-size-sm">{{ $t('common.tel_service') }}</text>
                                 </view>
                             </view>
+                            <!-- 团购 -->
+                            <view class="nav-item br-t cp padding-main" @tap="go_group_buy">
+                                <view class="arrow-right">
+                                    <iconfont name="icon-team" size="36rpx" color="#666" class="va-m"></iconfont>
+                                    <text class="item-name va-m cr-base margin-left-sm text-size-sm">我的团购</text>
+                                </view>
+                            </view>
                         </view>
                         <!-- 默认九方格模式 -->
                         <view v-else class="nav-box oh margin-top-sm">
@@ -140,6 +147,11 @@
                             <view v-if="(common_app_customer_service_tel || null) != null" class="nav-item padding-vertical-main padding-horizontal-xs fl tc cp" @tap="call_event">
                                 <image :src="common_static_url + 'customer-service-icon.png'" class="item-icon" mode="widthFix"></image>
                                 <view class="item-name single-text cr-base text-size-sm">{{ $t('common.tel_service') }}</view>
+                            </view>
+                            <!-- 团购 -->
+                            <view class="nav-item padding-vertical-main padding-horizontal-xs fl tc cp" @tap="go_group_buy">
+                                <iconfont name="icon-team" size="36rpx" color="#666"></iconfont>
+                                <view class="item-name single-text cr-base text-size-sm">我的团购</view>
                             </view>
                         </view>
                     </view>
@@ -506,6 +518,13 @@
                 } else {
                     app.globalData.call_tel(this.common_app_customer_service_tel);
                 }
+            },
+
+            // 跳转团购
+            go_group_buy() {
+                uni.navigateTo({
+                    url: '/pages/group-buy/groupBuy'
+                });
             },
 
             // 头像加载错误
