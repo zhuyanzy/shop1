@@ -103,6 +103,40 @@
                                 </view>
                             </view>
                         </view>
+
+                        <!-- 团购板块 -->
+                        <view class="groupbuy-section spacing-mt">
+                            <view class="padding-horizontal-main">
+                                <view class="bg-white border-radius-main overflow-hidden">
+                                    <view class="groupbuy-header flex-row jc-sb align-c padding-main" style="background: linear-gradient(135deg, #ff6034 0%, #e22c08 100%);">
+                                        <view class="flex-row align-c">
+                                            <iconfont name="icon-fire" size="40rpx" color="#fff"></iconfont>
+                                            <text class="cr-white fw-b text-size-md margin-left-sm">限时团购</text>
+                                        </view>
+                                        <view class="more-btn cr-white text-size-xs" data-value="/pages/groupbuy/groupBuy" @tap="url_event">
+                                            更多 <iconfont name="icon-arrow-right" size="24rpx" color="#fff"></iconfont>
+                                        </view>
+                                    </view>
+                                    <view class="groupbuy-content padding-main">
+                                        <view class="groupbuy-list flex-row">
+                                            <view class="groupbuy-item flex-1" v-for="(item, index) in groupBuyList" :key="index" :data-value="'/pages/groupbuy/groupBuy?id=' + item.id" @tap="url_event">
+                                                <image class="groupbuy-img border-radius-main" :src="item.image" mode="aspectFill"></image>
+                                                <view class="groupbuy-info">
+                                                    <view class="groupbuy-name cr-black text-size-sm single-text">{{ item.name }}</view>
+                                                    <view class="groupbuy-price margin-top-xs">
+                                                        <text class="cr-red text-size-sm fw-b">¥{{ item.price }}</text>
+                                                        <text class="cr-grey text-size-xs margin-left-xs text-delete">¥{{ item.originalPrice }}</text>
+                                                    </view>
+                                                    <view class="groupbuy-count margin-top-xs">
+                                                        <text class="cr-grey text-size-xs">{{ item.count }}人团</text>
+                                                    </view>
+                                                </view>
+                                            </view>
+                                        </view>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
                     </view>
 
                     <!-- 内容 -->
@@ -412,6 +446,12 @@
                 plugins_binding_data: null,
                 // 魔方插件
                 plugins_magic_data: null,
+                // 团购数据
+                groupBuyList: [
+                    { id: 1, name: 'Apple iPhone 15 Pro Max', image: '/static/images/common/goods.png', price: '8999', originalPrice: '9999', count: 200 },
+                    { id: 2, name: '华为Mate 60 Pro', image: '/static/images/common/goods.png', price: '5999', originalPrice: '6999', count: 150 },
+                    { id: 3, name: '小米14 Ultra', image: '/static/images/common/goods.png', price: '4999', originalPrice: '5999', count: 100 }
+                ],
             };
         },
 
