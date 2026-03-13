@@ -166,3 +166,24 @@
 .plugins-homemiddleadv .item {
     flex: 1 1 calc(50% - 20rpx);
 }
+
+/**
+ * 团购板块 - 插件
+ */
+.plugins-groupbuy-data {
+    box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+.plugins-groupbuy-data .groupbuy-title {
+    background: linear-gradient(90deg, #ff6b6b 0%, #ff8e8e 100%);
+}
+.plugins-groupbuy-data .groupbuy-img {
+    width: 180rpx;
+    height: 180rpx;
+    border-radius: 12rpx;
+}
+.plugins-groupbuy-data .groupbuy-btn {
+    background: linear-gradient(90deg, #ff6b6b 0%, #ff8e8e 100%);
+}
+.plugins-groupbuy-data .groupbuy-item:last-child {
+    margin-bottom: 0;
+}

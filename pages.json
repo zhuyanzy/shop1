@@ -2198,6 +2198,25 @@
                     }
                 }
             ]
+        },
+        {
+            "root": "pages/plugins/groupbuy",
+            "pages": [
+                {
+                    "path": "detail/detail",
+                    "style": {
+                        "enablePullDownRefresh": true,
+                        "navigationBarTitleText": "团购详情"
+                    }
+                },
+                {
+                    "path": "group/group",
+                    "style": {
+                        "enablePullDownRefresh": true,
+                        "navigationBarTitleText": "团购人员"
+                    }
+                }
+            ]
         }
     ],
     "preloadRule": {
