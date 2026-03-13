@@ -85,6 +85,24 @@
                 "enablePullDownRefresh": true,
                 "navigationBarTitleText": ""
             }
+        },
+        {
+            "path": "pages/group-buy/groupBuy",
+            "style": {
+                // #ifdef MP-WEIXIN || MP-BAIDU || MP-QQ || MP-KUAISHOU || H5 || APP
+                "navigationStyle": "custom",
+                // #endif
+                "navigationBarTitleText": "团购详情"
+            }
+        },
+        {
+            "path": "pages/group-buy/group",
+            "style": {
+                // #ifdef MP-WEIXIN || MP-BAIDU || MP-QQ || MP-KUAISHOU || H5 || APP
+                "navigationStyle": "custom",
+                // #endif
+                "navigationBarTitleText": "团购列表"
+            }
         }
     ],
     "subPackages": [

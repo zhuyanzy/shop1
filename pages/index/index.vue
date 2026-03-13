@@ -111,6 +111,32 @@
                         <view v-if="load_status == 1 && (common_shop_notice || null) != null" class="notice">
                             <uni-notice-bar show-icon scrollable :text="common_shop_notice" background-color="transparent" color="#666" />
                         </view>
+                        <!-- 团购板块 -->
+                        <view class="group-buy-section border-radius-main spacing-mb bg-white padding-main">
+                            <view class="flex-row jc-sb align-c margin-bottom-main">
+                                <view class="flex-1">
+                                    <text class="text-size-lg cr-base va-m">精选团购</text>
+                                </view>
+                                <text data-value="/pages/group-buy/groupBuy" @tap="url_event" class="arrow-right padding-right cr-grey text-size-xs cp">更多</text>
+                            </view>
+                            <view class="group-buy-list">
+                                <view class="flex-row jc-sb">
+                                    <block v-for="(item, index) in [1, 2]" :key="index">
+                                        <view class="group-buy-item flex-1 margin-horizontal-xs cp" @tap="go_group_buy">
+                                            <image src="https://picsum.photos/id/111/300/300" class="wh-auto border-radius-sm" mode="widthFix"></image>
+                                            <view class="padding-top-xs">
+                                                <text class="single-text text-size-xs cr-base">超值团购商品 {{ index + 1 }}</text>
+                                                <view class="flex-row align-c jc-sb margin-top-xs">
+                                                    <text class="cr-red text-size-md">¥99.00</text>
+                                                    <text class="text-size-xs cr-grey">已拼50件</text>
+                                                </view>
+                                            </view>
+                                        </view>
+                                    </block>
+                                </view>
+                            </view>
+                        </view>
+                        
                         <!-- 推荐文章 -->
                         <view v-if="article_list.length > 0" class="article-list padding-main border-radius-main oh bg-white spacing-mb">
                             <view mode="aspectFit" class="new-icon va-m fl cp pr divider-r" data-value="/pages/article-category/article-category" @tap="url_event">
@@ -673,6 +699,13 @@
             // url事件
             url_event(e) {
                 app.globalData.url_event(e);
+            },
+
+            // 跳转团购详情
+            go_group_buy() {
+                uni.navigateTo({
+                    url: '/pages/group-buy/groupBuy'
+                });
             },
 
             // 轮播改变、背景色处理
