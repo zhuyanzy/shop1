@@ -109,6 +109,12 @@
 .nav-list .nav-item .item-icon {
     width: 40rpx;
     height: 40rpx;
+    line-height: 40rpx;
+    text-align: center;
+}
+.nav-list .nav-item .item-icon .iconfont {
+    display: inline-block;
+    vertical-align: middle;
 }
 .nav-list .nav-item .item-desc {
     margin-right: 50rpx;
@@ -142,6 +148,13 @@
 .nav-box .nav-item .item-icon {
     width: 52rpx;
     height: 52rpx !important;
+    line-height: 52rpx;
+    text-align: center;
+    margin: 0 auto 8rpx;
+}
+.nav-box .nav-item .item-icon .iconfont {
+    display: inline-block;
+    vertical-align: middle;
 }
 .nav-box .nav-item .item-desc {
     margin-right: 50rpx;
